@@ -7,6 +7,15 @@ profile at https://sydrick-wu.github.io/. Pushes to `main` run the GitHub Pages
 workflow. Use `npm run build:pages` to verify the static export locally.
 The academic profile is hosted separately at https://sydrick-wu.github.io/portfolio/.
 
+## Portfolio content
+
+- The homepage links to `#research`, `#athlete` and `#mountains`. The static study pages use `app/research/catalog.ts` and `app/research/[slug]/page.tsx` with a `-zh` suffix for Chinese.
+- Education disclosures in `app/page.tsx` contain only course lists and individual marks. Keep awards and other activities outside them.
+- Race reports live in `app/components/AthleteDashboard.tsx`. Keep the race log and certificates in `public/records` consistent with the reports. Distinguish official results from device times.
+- Use metadata-free 640 and 1440 pixel WebP photographs. Keep source papers, student numbers and private activity tracks out of the public tree.
+
+## Starter overview
+
 A clean full-stack starter running on
 [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
 Drizzle support.

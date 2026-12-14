@@ -248,7 +248,7 @@ test("keeps the experience responsive and accessible", async () => {
 
 test("renders the curated photographs with responsive local assets and English captions", async () => {
   const html = await (await render()).text();
-  const names = ["portrait-new", "monochrome", "graduation", "heritage", "climb", "peloton", "finish", "coast", "frankfurt-finish", "frankfurt-notes", "alps-road", "alps-galibier", "alps-stream"];
+  const names = ["fallboden", "oeschinen", "alpstein", "seceda", "portrait-new", "monochrome", "graduation", "heritage", "climb", "peloton", "finish", "coast", "frankfurt-finish", "frankfurt-notes", "alps-road", "alps-galibier", "alps-stream"];
   const images = [...html.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag);
   assert.equal(images.length, names.length + 1); // Decorative static finale.
   for (const name of names) {
@@ -307,4 +307,21 @@ test("separates education, work and recognition without losing academic results"
   assert.match(lead, /peloton-1440.webp/);
   assert.match(lead, /01 \/ In the bunch/);
   assert.match(html, /02 \/ The climb/);
+});
+
+test("keeps achievements visible and links to research and race records", async () => {
+  const html = await (await render()).text();
+  const disclosures = [...html.matchAll(/<details class="course-toggle">([\s\S]*?)<\/details>/g)];
+  assert.equal(disclosures.length, 4);
+  assert.match(disclosures[0][1], /Public Debt Management/);
+  assert.match(disclosures[3][1], /Dissertation/);
+  for (const [, content] of disclosures) assert.doesNotMatch(content, /Advantage Award|Research Assistant|Final average/);
+  for (const slug of ["geopolitical-risk", "adolescent-wellbeing"]) assert.ok(html.includes('href="/research/' + slug + '/"'));
+  for (const id of ["witikon", "zurich", "heilbronn"]) {
+    assert.ok(html.includes('/records/' + id + '.webp'));
+    await access(new URL('../public/records/' + id + '.webp', import.meta.url));
+  }
+  assert.match(html, /Spring 2027/);
+  assert.match(html, /17:42.6/);
+  assert.match(html, /30:24.1/);
 });

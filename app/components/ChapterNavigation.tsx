@@ -4,6 +4,7 @@ import { useEffect, useState, type MouseEvent } from "react";
 
 const chapters = [
   { id: "path", en: "Education", zh: "教育" },
+  { id: "research", en: "Research", zh: "研究" },
   { id: "experience", en: "Work", zh: "工作" },
   { id: "pace", en: "Races", zh: "比赛" },
 ] as const;

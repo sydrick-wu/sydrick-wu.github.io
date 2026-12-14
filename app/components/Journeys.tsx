@@ -1,3 +1,4 @@
+import { MountainGallery } from "./MountainGallery";
 import { EditorialPhoto } from "./EditorialPhotos";
 
 const climbs = ["Alpe d’Huez", "Col du Galibier", "Col du Télégraphe", "Col de l’Iseran", "Col du Glandon", "Col de la Madeleine", "Col des Montets", "Col de la Forclaz", "Petit Saint-Bernard", "Grand-Saint-Bernard"];
@@ -92,6 +93,7 @@ export function Journeys({ language }: { language: "en" | "zh" }) {
           <EditorialPhoto name="alps-stream" language={language} caption={language === "en" ? "03 / Col de l’Iseran" : "03 / 伊瑟兰山口"} sizes="(max-width: 720px) 42vw, 20vw" />
         </div>
       </div>
+      <MountainGallery language={language} />
       <section className="journey-countries" aria-labelledby="countries-title">
         <div><h4 id="countries-title">{t.countriesTitle}</h4><p>{t.countriesIntro}</p></div>
         <ul aria-label={t.countriesLabel}>{countries.map(([flag, en, zh]) => <li key={en}><span aria-hidden="true">{flag}</span>{language === "en" ? en : zh}</li>)}</ul>

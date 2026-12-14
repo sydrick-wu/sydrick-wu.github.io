@@ -3,6 +3,10 @@ import Image from "next/image";
 type Language = "en" | "zh";
 
 const photos = {
+  fallboden: { height: 2162, en: "Sydrick by the reflection of snowy peaks in Fallbodensee", zh: "Sydrick 站在倒映雪峰的法博登湖畔" },
+  oeschinen: { height: 1079, en: "Sydrick resting on the turquoise shore of Oeschinensee", zh: "Sydrick 坐在碧绿的厄希嫩湖畔" },
+  alpstein: { height: 1921, en: "Looking from Schäfler towards the limestone towers of Altenalptürm", zh: "从 Schäfler 望向 Altenalptürm 的石灰岩峰群" },
+  seceda: { height: 2211, en: "Sydrick at Seceda beneath the cloud-wrapped Odle peaks", zh: "Sydrick 在 Seceda，身后是云雾环绕的奥德勒群峰" },
   "alps-road": { height: 1080, en: "Sydrick and his loaded bike on a mountain road in the Alps", zh: "阿尔卑斯山路上，Sydrick 与装载行囊的自行车" },
   "alps-galibier": { height: 1920, en: "Sydrick and a fellow cyclist beside the Col du Galibier summit sign", zh: "Sydrick 与另一位骑行者在 Galibier 山口路牌前合影" },
   "alps-stream": { height: 1920, en: "Sydrick beside a mountain stream and lingering snow in the Alps", zh: "阿尔卑斯山间溪流与残雪旁的 Sydrick" },

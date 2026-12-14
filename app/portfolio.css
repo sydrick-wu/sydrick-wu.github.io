@@ -1,0 +1,120 @@
+.path .timeline-row { position: relative; }
+.course-toggle summary {
+  display: flex; align-items: center; width: fit-content; min-height: 44px;
+  color: #e2d8f3; cursor: pointer; font-size: 15px; list-style: none;
+  border-bottom: 1px solid #9c8eaa;
+}
+.course-toggle summary::-webkit-details-marker { display: none; }
+.path .course-toggle .timeline-plus {
+  grid-area: auto; position: absolute; right: clamp(17px,2vw,30px); top: clamp(18px,2.4vw,32px);
+  display: grid; place-content: center; width: 44px; height: 44px; border-radius: 50%;
+  color: #e2d8f3; background: #ffffff0b; font-size: 22px; transition: transform .25s;
+}
+.course-toggle[open] .timeline-plus { transform: rotate(45deg); }
+.course-toggle summary:hover .timeline-plus { background: #ffffff26; }
+.course-toggle > :not(summary) { margin-top: 24px; }
+.course-toggle summary:focus-visible, .study-line:focus-visible,
+.performance :focus-visible, .mountain-gallery button:focus-visible, .race-row a:focus-visible {
+  outline: 2px solid #c6b5ed; outline-offset: 4px;
+}
+#research, #athlete, #mountains { scroll-margin-top: 100px; }
+.study-index.section-pad {
+  position: relative; z-index: 2; background: radial-gradient(ellipse at 92% 0, #35303f 0, transparent 52%), #1d1c20;
+  color: #f7f5f9; padding-block: clamp(64px,7.5vw,120px);
+}
+.folio-label { font: 400 12px/1.55 var(--font-ibm-plex-mono), monospace; letter-spacing: .065em; text-transform: uppercase; color: #cbbddd; margin: 0; }
+.study-index h2 { margin: 18px 0 58px; font-size: clamp(45px,6.6vw,105px); line-height: 1.02; letter-spacing: -.06em; font-weight: 510; }
+.study-line {
+  display: grid; grid-template-columns: 22% minmax(0,1fr) auto; align-items: start;
+  gap: 5%; border-top: 1px solid #ffffff36; padding: clamp(32px,3.4vw,54px) 0;
+}
+.study-meta { color: #c2bec7; font-size: 15px; line-height: 1.5; max-width: 21ch; }
+.study-meta span { color: #f4f3f5; display: block; font-size: 22px; letter-spacing: -.025em; margin-bottom: 10px; }
+.study-line h3 { font-weight: 500; font-size: clamp(26px,2.65vw,44px); letter-spacing: -.035em; line-height: 1.13; margin: 14px 0; text-wrap: balance; }
+.study-abstract { max-width: 61ch; font-size: clamp(16px,1.25vw,19px); line-height: 1.6; margin: 0; color: #c9c7ce; }
+.study-open { display: inline-flex; align-items: center; gap: 18px; font-size: 15px; border-bottom: 1px solid #ffffff4d; min-height: 44px; }
+.study-open span { font-size: 21px; }
+.study-line:hover :is(h3,.study-open) { color: #ddc9ff; }
+.study-line.planned { padding-bottom: 0; }
+.planned .folio-label { color: #b6d6cf; }
+
+.performance { position: relative; z-index: 2; margin-top: clamp(44px,6vw,96px); font-variant-numeric: tabular-nums; }
+.performance header, .half-record, .rank-scale div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.performance h3 { font-size: clamp(30px,3.3vw,54px); letter-spacing: -.045em; line-height: 1.1; font-weight: 500; margin: 0; }
+.performance a { display: inline-block; font-size: 15px; color: #d3c5ec; padding-block: 12px; }
+.performance a:hover { text-decoration: underline; }
+.race-picker { margin-top: 28px; display: flex; border-top: 1px solid #ffffff40; }
+.race-picker button {
+  flex: 1; color: #c3c1c9; font-size: clamp(17px,1.8vw,26px); letter-spacing: -.03em; cursor: pointer;
+  border: none; padding: 20px 0; background: none; text-align: left;
+}
+.race-picker button span { display: block; font: 400 12px/1.5 var(--font-ibm-plex-mono),monospace; margin-top: 4px; letter-spacing: .02em; }
+.race-picker button[aria-pressed=true] { color: #e3d4ff; box-shadow: inset 0 2px #d6bafc; }
+.race-picker button:hover { color: white; }
+.race-report {
+  display: grid; grid-template-columns: 40% minmax(0,1fr); gap: 7%;
+  background: radial-gradient(ellipse at 0% 100%, #413751, transparent 70%), #1c1b20;
+  border: 1px solid #ffffff26; border-radius: 24px; padding: clamp(26px,4vw,64px); align-items: center;
+}
+.race-time { display: block; margin-block: 20px 12px; font-size: clamp(54px,6.85vw,116px); font-weight: 500; line-height: 1; letter-spacing: -.05em; }
+.race-report h4 { margin: 0 0 16px; font-size: clamp(20px,2vw,32px); line-height: 1.2; font-weight: 500; letter-spacing: -.025em; }
+.race-report dl { margin: 0; display: flex; justify-content: space-between; gap: 10px; }
+.race-report dl div { display: flex; flex-direction: column-reverse; justify-content: end; }
+.race-report dt, .rank-scale, .ride-log, .split-plot, .half-record { font: 400 13px/1.55 var(--font-ibm-plex-mono),monospace; color: #c5c0cf; }
+.race-report dd { margin: 0 0 6px; font-size: clamp(19px,2vw,34px); letter-spacing: -.04em; font-weight: 500; white-space: nowrap; }
+.race-note { margin: 22px 0 0; max-width: 60ch; font-size: clamp(16px,1.22vw,20px); line-height: 1.6; color: #e3dfe7; }
+.split-plot,.rank-scale,.ride-log { margin-top: 28px; }
+.rank-scale strong { color: #e0cef7; }
+.rank-scale i { display: block; position: relative; height: 21px; margin: 14px 0 8px; background: repeating-linear-gradient(90deg,#766c82 0 2px,transparent 2px 6px); }
+.rank-scale b { position: absolute; top: -5px; bottom: -5px; width: 4px; background: #ead9ff; box-shadow: 0 0 15px #e1c5ff; }
+.split-plot div { display: flex; gap: 14px; align-items: center; margin-bottom: 4px; }
+.split-plot i { flex: 1; height: 6px; background: #ffffff18; }
+.split-plot b { display: block; height: 100%; background: #c4b3e1; }
+.half-record { flex-wrap: wrap; padding-block: 20px; border-bottom: 1px solid #ffffff36; }
+.half-record strong { font-weight: 500; color: #c2e2d8; }
+.mountain-gallery { margin-top: 76px; }
+.mountain-prints { display: grid; grid-template-columns: 1fr 1.66fr 1fr 1fr; gap: clamp(16px,2vw,36px); }
+.mountain-prints > div { align-self: start; position: relative; min-width: 0; }
+.mountain-prints > :nth-child(2) { margin-top: 16%; }
+.mountain-prints > :nth-child(3) { margin-top: 36%; }
+.mountain-prints button { display: flex; align-items: flex-end; justify-content: flex-end; position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; color: white; font-size: 19px; cursor: zoom-in; }
+.mountain-prints figcaption { padding-right: 23px; }
+.mountain-prints > div:hover figcaption { opacity: 1; }
+.mountain-gallery dialog { position: fixed; inset: 0; padding: 0; background: #17161a; color: white; border: none; margin: auto; width: fit-content; max-width: 94vw; }
+.mountain-gallery dialog::backdrop { background: #08070beb; }
+.mountain-gallery dialog img { display: block; width: auto; height: auto; max-height: 77svh; max-width: 90vw; object-fit: contain; }
+.mountain-gallery dialog > div { display: flex; align-items: center; gap: 6px; padding: 8px; }
+.mountain-gallery dialog span { flex: 1; font-size: 14px; text-align: center; }
+.mountain-gallery dialog button { background: none; color: white; cursor: pointer; border: none; width: 44px; height: 44px; font-size: 23px; }
+body:has(.mountain-gallery dialog[open]) { overflow: hidden; }
+@media (max-width: 960px) {
+  .study-line { grid-template-columns: minmax(0,1fr) auto; gap: 16px; }
+  .study-meta { grid-column: 1/-1; max-width: none; }
+  .study-meta span { display: inline; font-size: inherit; margin-right: 16px; }
+  .race-report { grid-template-columns: 1fr; gap: 22px; }
+  .race-time { font-size: clamp(52px,10vw,88px); }
+  .race-report dd { font-size: clamp(21px,4vw,30px); }
+  .mountain-prints { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px 16px; }
+  .mountain-prints > :nth-child(2) { margin-top: 0; grid-column: 1/-1; grid-row: 1; }
+  .mountain-prints > :nth-child(3) { margin-top: 12%; }
+  .mountain-prints > :last-child { grid-column: 1/-1; width: 78%; justify-self: center; }
+}
+@media (max-width: 720px) {
+  #research, #athlete, #mountains { scroll-margin-top: 124px; }
+  .study-line { grid-template-columns: minmax(0,1fr); }
+  .study-open { justify-self: start; }
+  .study-index h2 { margin-bottom: 34px; }
+  .path .course-toggle .timeline-plus { top: 14px; right: 10px; }
+  .race-picker button { font-size: clamp(15px,4.5vw,20px); }
+  .race-picker button span { font-size: 11px; }
+  .race-report { padding: 24px clamp(14px,4vw,26px); }
+  .race-report dt { font-size: 11px; }
+  .race-report dd { font-size: clamp(15px,4.6vw,22px); }
+  .race-report h4 { margin-bottom: 6px; }
+  .race-report dl { padding-top: 18px; border-top: 1px solid #ffffff33; }
+  .race-report dl div { justify-content: flex-end; }
+  .half-record { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .course-toggle .timeline-plus { transition: none; } }
+.mountain-gallery dialog:focus { outline: none; }
+.course-toggle[open] summary .course-show, .course-toggle:not([open]) summary .course-hide { display: none; }

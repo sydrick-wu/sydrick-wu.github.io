@@ -74,7 +74,7 @@ function OrbitNode({ accent, angle, chapter, focusAngle, label, metric, progress
 
   return (
     <group ref={group} position={[Math.cos(angle) * radius, Math.sin(angle) * radius, 0]}>
-      <mesh castShadow>
+      <mesh>
         <sphereGeometry args={[0.075, 24, 24]} />
         <meshStandardMaterial ref={sphereMaterial} color={accent} emissive={accent} emissiveIntensity={0.34} metalness={0.72} roughness={0.2} transparent />
       </mesh>
@@ -319,7 +319,7 @@ function PersonalOrbit({ language, progressRef }: PortraitProps) {
       <GeographicOrbit language={language} />
 
       <group ref={core} scale={1.12}>
-        <mesh castShadow>
+        <mesh>
           <icosahedronGeometry args={[0.62, 3]} />
           <meshPhysicalMaterial
             color="#654477"
@@ -395,14 +395,22 @@ function ScrollCamera({ progressRef }: { progressRef: MutableRefObject<number> }
 export function InteractivePortrait({ language, progressRef }: PortraitProps) {
   const [active, setActive] = useState(true);
   useEffect(() => {
+    // Skip GPU work while an opaque full-screen section covers the orbit.
+    const covers = document.querySelectorAll(".portrait-editorial, #research");
+    const ending = document.querySelector(".orbit-finale");
     const sync = () => {
-      const finale = document.querySelector(".orbit-finale")?.getBoundingClientRect();
-      setActive(!document.hidden && (!finale || finale.top > innerHeight));
+      const finale = ending?.getBoundingClientRect();
+      const covered = Array.from(covers).some(element => {
+        const box = element.getBoundingClientRect();
+        return box.top <= 0 && box.bottom >= innerHeight;
+      });
+      setActive(!document.hidden && !covered && (!finale || finale.top > innerHeight));
     };
     sync();
     addEventListener("scroll", sync, { passive: true });
+    addEventListener("resize", sync);
     document.addEventListener("visibilitychange", sync);
-    return () => { removeEventListener("scroll", sync); document.removeEventListener("visibilitychange", sync); };
+    return () => { removeEventListener("scroll", sync); removeEventListener("resize", sync); document.removeEventListener("visibilitychange", sync); };
   }, []);
   return (
     <div className="character-stage orbit-stage">
@@ -410,12 +418,11 @@ export function InteractivePortrait({ language, progressRef }: PortraitProps) {
         frameloop={active ? "always" : "never"}
         camera={{ position: [0, 0.12, 7.9], fov: 34, near: 0.1, far: 30 }}
         dpr={[1, 1.65]}
-        shadows="percentage"
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance", toneMapping: THREE.ACESFilmicToneMapping }}
       >
         <ambientLight intensity={1.2} color="#eaeaea" />
         <hemisphereLight intensity={1.05} color="#e9e9e9" groundColor="#1d1d1d" />
-        <directionalLight position={[4, 6, 5]} intensity={3.5} color="#d2d2d2" castShadow shadow-mapSize={[1024, 1024]} />
+        <directionalLight position={[4, 6, 5]} intensity={3.5} color="#d2d2d2" />
         <directionalLight position={[-4, 1, 3]} intensity={2.2} color="#444444" />
         <pointLight position={[0, -1, 4]} intensity={1.35} color="#9d9d9d" />
         <PersonalOrbit language={language} progressRef={progressRef} />

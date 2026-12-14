@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { InteractivePortrait } from "./components/InteractivePortrait";
 import { EditorialPhoto, PortraitEditorial, RaceEditorial, RunEditorial } from "./components/EditorialPhotos";
 import { WorkExperience } from "./components/WorkExperience";
 import { ChapterNavigation, jumpToSection } from "./components/ChapterNavigation";
 import { OrbitFinale } from "./components/OrbitFinale";
 import { Journeys } from "./components/Journeys";
+import { Research } from "./components/Research";
+import { AthleteDashboard } from "./components/AthleteDashboard";
 
 type Language = "en" | "zh";
 
@@ -45,7 +47,7 @@ const content = {
     timeline: [
       ["Sep 2026 — Present", "University of Zurich", "Exchange Student · Economics", {
         summary: "Current exchange study in Economics in Zurich, Switzerland.",
-        groups: [{ items: ["Public Debt Management", "Principles of Neuroeconomics", "Labor Economics", "Global Poverty and Economic Development", "Behavioral Economics: An Introductory Course", "Machine Learning in Economics", "Global Poverty and Economic Development — Cases"] }],
+        groups: [{ coursework: true, items: ["Public Debt Management", "Principles of Neuroeconomics", "Labor Economics", "Global Poverty and Economic Development", "Behavioral Economics: An Introductory Course", "Machine Learning in Economics", "Global Poverty and Economic Development — Cases"] }],
       }],
       ["2025 — 2027", "University of Mannheim", "Master of Science (MSc) in Economics · Expected 2027", {
         summary: "Provisional average: 1.8.",
@@ -117,7 +119,9 @@ const content = {
     sportingRecognition: "Team & recognition",
     sportingHonours: ["Sponsored triathlete · Beijing Huanyu Cycling Team", "University of Nottingham Ningbo China half-marathon record holder"],
     races: [
-      ["48th", "ADAC Cycling Tour Classic", "48 / 1,660 overall · Heilbronn · 117.97 km · 3:10:37 · 23 Aug 2026"],
+      ["30:24.1", "50th Zürcher Silvesterlauf", "8.5 km · Men’s age group (M20) 43 / 778 · Men 134 / 4,229 · 13 Dec 2026", "zurich"],
+      ["17:42.6", "Witiker Track Night", "5,000 m · Zurich · 3:33 / km · 4 Dec 2026", "witikon"],
+      ["48th", "ADAC Cycling Tour Classic", "48 / 1,660 overall · Heilbronn · 117.97 km · 3:10:37 · 23 Aug 2026", "heilbronn"],
       ["1:19:50", "Frankfurter Mainova Half Marathon", "Frankfurt · Personal best · 22 Mar 2026"],
       ["1st", "Qiandao Lake Triathlon", "18–29 age group · Olympic distance"],
       ["4th", "Taizhou Asia Triathlon Cup", "18–29 age group · Sprint distance"],
@@ -169,7 +173,7 @@ const content = {
     timeline: [
       ["2026 年 9 月 — 至今", "苏黎世大学", "交换生 · 经济学", {
         summary: "目前在瑞士苏黎世进行经济学交换学习。",
-        groups: [{ items: ["公共债务管理", "神经经济学原理", "劳动经济学", "全球贫困与经济发展", "行为经济学导论", "经济学中的机器学习", "全球贫困与经济发展案例"] }],
+        groups: [{ coursework: true, items: ["公共债务管理", "神经经济学原理", "劳动经济学", "全球贫困与经济发展", "行为经济学导论", "经济学中的机器学习", "全球贫困与经济发展案例"] }],
       }],
       ["2025 — 2027", "曼海姆大学", "经济学理学硕士 · 预计 2027 年毕业", {
         summary: "当前平均分：1.8。",
@@ -241,7 +245,9 @@ const content = {
     sportingRecognition: "车队与荣誉",
     sportingHonours: ["Beijing Huanyu Cycling Team 赞助铁三运动员", "宁波诺丁汉大学半程马拉松纪录保持者"],
     races: [
-      ["第 48 名", "ADAC 自行车巡回赛经典赛", "总排名 48 / 1,660 · 海尔布隆 · 117.97 公里 · 3:10:37 · 2026 年 8 月 23 日"],
+      ["30:24.1", "第 50 届苏黎世跨年跑", "8.5 公里 · 男子 M20 组 43 / 778 · 男子 134 / 4,229 · 2026 年 12 月 13 日", "zurich"],
+      ["17:42.6", "Witiker 田径之夜", "5,000 米 · 苏黎世 · 每公里 3:33 · 2026 年 12 月 4 日", "witikon"],
+      ["第 48 名", "ADAC 自行车巡回赛经典赛", "总排名 48 / 1,660 · 海尔布隆 · 117.97 公里 · 3:10:37 · 2026 年 8 月 23 日", "heilbronn"],
       ["1:19:50", "法兰克福 Mainova 半程马拉松", "个人最佳 · 2026 年 3 月 22 日"],
       ["冠军", "千岛湖铁人三项公开赛", "18–29 岁年龄组 · 奥林匹克距离"],
       ["第 4 名", "台州亚洲铁人三项杯", "18–29 岁年龄组 · 短距离"],
@@ -283,12 +289,22 @@ export default function Home() {
   const storyRef = useRef<HTMLElement>(null);
   const storyProgress = useRef(0);
   const t = content[language];
+  const readingPosition = useRef<{ element: Element; top: number } | null>(null);
+  useLayoutEffect(() => {
+    const position = readingPosition.current;
+    if (position) {
+      window.scrollBy({ top: position.element.getBoundingClientRect().top - position.top, behavior: "instant" });
+      readingPosition.current = null;
+    }
+  }, [language]);
 
   useEffect(() => {
     const saved = window.localStorage.getItem("sydrick-language") as Language | null;
     const preferred = saved === "zh" || saved === "en" ? saved : "en";
     const timers = transitionTimers.current;
     const languageFrame = window.requestAnimationFrame(() => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (preferred === "zh" && target) readingPosition.current = { element: target, top: parseFloat(getComputedStyle(target).scrollMarginTop) || 0 };
       setLanguage(preferred);
       document.documentElement.lang = preferred === "zh" ? "zh-CN" : "en";
     });
@@ -341,6 +357,13 @@ export default function Home() {
     const next = language === "en" ? "zh" : "en";
     setTransitionTarget(next);
     transitionTimers.current.push(window.setTimeout(() => {
+      const marker = window.innerWidth <= 720 ? 132 : 110;
+      const anchors = ".timeline-row, .study-line, .experience-row, .performance, .alpine-album, .mountain-gallery, main > section:not(#profile)";
+      const element = Array.from(document.querySelectorAll(anchors)).reverse().find(item => {
+        const bounds = item.getBoundingClientRect();
+        return bounds.bottom > marker && bounds.top < marker + 120;
+      });
+      if (element) readingPosition.current = { element, top: element.getBoundingClientRect().top };
       setLanguage(next);
       window.localStorage.setItem("sydrick-language", next);
       document.documentElement.lang = next === "zh" ? "zh-CN" : "en";
@@ -427,33 +450,48 @@ export default function Home() {
           </div>
           <div className="timeline">
             {t.timeline.map(([years, place, role, note], index) => (
-              <article className="timeline-row timeline-row-expanded" key={`${years}-${place}`}>
+              <article className="timeline-row timeline-row-expanded" key={index}>
                 <div className="timeline-index">0{index + 1}</div><div className="timeline-years">{years}</div>
                 <div className="timeline-main">
                   <h3>{place}</h3><p className="timeline-role">{role}</p>
                   {"photo" in note && <EditorialPhoto name={note.photo} language={language} className="education-photo" caption={language === "en" ? "University of Nottingham · Graduation" : "诺丁汉大学 · 毕业典礼"} sizes="(max-width: 720px) 80vw, 48vw" />}
                     <div className="timeline-note timeline-note-structured">
                       <p className="timeline-note-summary">{note.summary}</p>
-                      {note.groups.map((group, groupIndex) => (
-                        <div className="timeline-note-group" key={`${place}-${groupIndex}`}>
-                          {"label" in group && group.label ? <h4 className="timeline-note-label">{group.label}</h4> : null}
-                          {"courses" in group ? (
-                            <ul className="course-results">{group.courses.map(([course, grade]) => (
-                              <li key={course}><span>{course}</span><strong>{grade}</strong></li>
-                            ))}</ul>
-                          ) : (
-                            <ul className="timeline-note-list">{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
-                          )}
+                      <details className="course-toggle">
+                        <summary>
+                          <span className="course-show">{language === "en" ? ("coursework" in note.groups[0] ? "View coursework" : "View coursework & grades") : ("coursework" in note.groups[0] ? "查看课程" : "查看课程与成绩")}</span>
+                          <span className="course-hide">{language === "en" ? "Hide coursework" : "收起课程"}</span>
+                          <span className="timeline-plus" aria-hidden="true">+</span>
+                        </summary>
+                        {note.groups.map((group, i) => {
+                          if ("coursework" in group) return (
+                            <ul className="timeline-note-list" key={i}>{group.items.map(item => <li key={item}>{item}</li>)}</ul>
+                          );
+                          if (!("courses" in group)) return null;
+                          return (
+                            <div className="timeline-note-group" key={i}>
+                              <h4 className="timeline-note-label">{group.label}</h4>
+                              <ul className="course-results">{group.courses.map(([course, grade]) => (
+                                <li key={course}><span>{course}</span><strong>{grade}</strong></li>
+                              ))}</ul>
+                            </div>
+                          );
+                        })}
+                      </details>
+                      {note.groups.map((group, i) => "items" in group && "label" in group && (
+                        <div className="timeline-note-group" key={i}>
+                          <h4 className="timeline-note-label">{group.label}</h4>
+                          <ul className="timeline-note-list">{group.items.map(item => <li key={item}>{item}</li>)}</ul>
                         </div>
                       ))}
                     </div>
                 </div>
-                <span className="timeline-plus" aria-hidden="true">+</span>
               </article>
             ))}
           </div>
         </section>
 
+        <Research language={language} />
         <WorkExperience language={language} />
 
         <section className="recognition section-pad" id="recognition" aria-labelledby="recognition-title">
@@ -478,6 +516,7 @@ export default function Home() {
           <div className="section-heading pace-heading">
             <p className="eyebrow">{t.paceLabel}</p><h2>{t.paceTitle}</h2><p>{t.paceIntro}</p>
           </div>
+          <AthleteDashboard language={language} />
           <RaceEditorial language={language} />
           <RunEditorial language={language} />
           <div className="sporting-recognition">
@@ -486,8 +525,8 @@ export default function Home() {
           </div>
           <div className="race-board">
             <div className="race-board-title"><span>{t.raceLog}</span><span>{t.raceYear}</span></div>
-            {t.races.map(([result, event, detail]) => (
-              <article className="race-row" key={`${event}-${detail}`}><strong>{result}</strong><h3>{event}</h3><p>{detail}</p><span aria-hidden="true">↗</span></article>
+            {t.races.map(([result, event, detail, record]) => (
+              <article className="race-row" key={`${event}-${detail}`}><strong>{result}</strong><h3>{record ? <a href={`/records/${record}.webp`} target="_blank" rel="noreferrer">{event} ↗</a> : event}</h3><p>{detail}</p>{!record && <span aria-hidden="true">↗</span>}</article>
             ))}
           </div>
           <Journeys language={language} />
