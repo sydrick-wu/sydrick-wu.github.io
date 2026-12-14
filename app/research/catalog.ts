@@ -1,6 +1,7 @@
 export const studies = [
   {
     id: "geopolitical-risk",
+    format: "paper",
     year: "2026",
     pages: 19,
     en: {
@@ -18,6 +19,7 @@ export const studies = [
   },
   {
     id: "adolescent-wellbeing",
+    format: "paper",
     year: "2025",
     pages: 30,
     en: {
@@ -33,6 +35,26 @@ export const studies = [
       abstract: "我匹配了宁波同一批 2,415 名中学生在 2022 和 2023 年的两轮问卷，考察防疫限制放宽前后，学生的日常生活与心理健康如何变化。学生自报的睡眠时间缩短、作业时间增加，抑郁症状筛查阳性比例从 19.34% 升至 25.18%。我采用个体固定效应逻辑回归，比较同一名学生两年间的变化，以控制不随时间变化的个体差异。睡眠时间越长，筛查阳性的几率越低，作业时间越长则相反。",
     },
   },
+  {
+    id: "salience-of-scarcity",
+    format: "slides",
+    year: "2026",
+    pages: 24,
+    en: {
+      school: "University of Zurich",
+      type: "Research proposal · Development economics",
+      title: "The Salience of Scarcity",
+      abstract: "When money is tight before harvest, which bills do households remember? I propose two experiments in rural Zambia. The first would randomly assign participants to receive the same payment early or on schedule. I would test whether early payment changes the gap in recall between bills with high and low late fees, holding due dates constant. The second would vary both payment timing and the detail of budgeting prompts to see how they affect spending plans and consumption smoothing.",
+    },
+    zh: {
+      school: "苏黎世大学",
+      type: "研究提案 · 发展经济学",
+      title: "稀缺、选择性记忆与家庭消费",
+      abstract: "收获前手头拮据，农户会更容易记住逾期代价高的账单吗？我计划在赞比亚农村开展两项实验。第一项将随机决定参与者提前还是按期收到同额报酬，检验付款时间是否改变他们对高、低滞纳金账单的记忆差异。第二项将同时改变报酬发放时间和预算提示的详细程度，考察两者如何影响家庭规划支出、平滑消费的能力。",
+    },
+  },
 ] as const;
 
-export const paperPath = (id: string) => `/papers/${id}.pdf`;
+export function studyPath(study: (typeof studies)[number]) {
+  return `/${study.format === "slides" ? "slides" : "papers"}/${study.id}.pdf`;
+}

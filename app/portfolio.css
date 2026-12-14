@@ -17,7 +17,7 @@
 .bests-switch button:focus-visible, .mountain-gallery button:focus-visible, .race-row a:focus-visible {
   outline: 2px solid #c6b5ed; outline-offset: 4px;
 }
-#research, #athlete, #race-log, #mountains { scroll-margin-top: 100px; }
+#research, .study-line[id], #athlete, #race-log, #mountains { scroll-margin-top: 100px; }
 .study-index.section-pad {
   position: relative; z-index: 2; color: #f7f5f9; padding-block: clamp(64px,7.5vw,120px);
   background: radial-gradient(ellipse at 92% 0, #35303f 0, transparent 52%), #1d1c20;
@@ -140,7 +140,7 @@ body:has(.mountain-gallery dialog[open]) { overflow: hidden; }
   .mountain-prints > :last-child { grid-column: 1/-1; width: 78%; justify-self: center; }
 }
 @media (max-width: 720px) {
-  #research, #athlete, #race-log, #mountains { scroll-margin-top: 124px; }
+  #research, .study-line[id], #athlete, #race-log, #mountains { scroll-margin-top: 124px; }
   .study-line { grid-template-columns: minmax(0,1fr); }
   .study-open { justify-self: start; }
   .study-index h2 { margin-bottom: 34px; }

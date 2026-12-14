@@ -1,4 +1,4 @@
-import { studies, paperPath } from "../research/catalog";
+import { studies, studyPath } from "../research/catalog";
 
 export function Research({ language }: { language: "en" | "zh" }) {
   const en = language === "en";
@@ -10,6 +10,8 @@ export function Research({ language }: { language: "en" | "zh" }) {
       </header>
       {studies.map(study => {
         const copy = study[language];
+        const slides = study.format === "slides";
+        const action = slides ? (en ? "View slides" : "查看幻灯片") : (en ? "Open PDF" : "原文 PDF");
         return (
           <article key={study.id} className="study-line" id={study.id}>
             <div className="study-meta">
@@ -20,16 +22,16 @@ export function Research({ language }: { language: "en" | "zh" }) {
               <p className="folio-label">{copy.type}</p>
               <h3>{copy.title}</h3>
               <p className="study-abstract">
-                <span>{en ? "Abstract" : "摘要"}</span>
+                <span>{slides ? (en ? "Study design" : "研究设计") : (en ? "Abstract" : "摘要")}</span>
                 {copy.abstract}
               </p>
             </div>
-            <a className="study-open" href={paperPath(study.id)} type="application/pdf" target="_blank" rel="noopener noreferrer"
-              aria-label={en ? `Open PDF in a new tab — ${copy.title}, ${study.pages} pages` : `新标签页打开《${copy.title}》原文 PDF，共 ${study.pages} 页`}>
+            <a className="study-open" href={studyPath(study)} type="application/pdf" target="_blank" rel="noopener noreferrer"
+              aria-label={en ? `${action} in a new tab — ${copy.title}, ${study.pages} pages` : `${action}《${copy.title}》，共 ${study.pages} 页，在新标签页打开`}>
               <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8m-8 4h5"/>
               </svg>
-              {en ? "Open PDF" : "原文 PDF"}
+              {action}
               <span aria-hidden="true">↗</span>
             </a>
           </article>

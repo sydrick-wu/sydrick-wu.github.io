@@ -37,7 +37,7 @@ const content = {
     profileTitle: "A personal operating system for the long game.",
     profileIntro: "Three disciplines, one method: observe carefully, choose the highest-leverage move, then compound it.",
     pillars: [
-      ["Economist", "MSc Economics at Universität Mannheim, currently on exchange at the University of Zurich. My focus is finance, macroeconomics, econometrics and applied decision-making.", ["Finance", "Macroeconomics", "Econometrics"]],
+      ["Economist", "MSc Economics at Universität Mannheim, currently on a research semester at the University of Zurich. My focus is finance, macroeconomics, econometrics and applied decision-making.", ["Finance", "Macroeconomics", "Econometrics"]],
       ["Builder", "Experience spanning venture capital, founder relations, investment research and user growth at Y Combinator China, complemented by data and analytics work with GroupM’s Unilever team.", ["Venture Capital", "User Growth", "Data"]],
       ["Endurance athlete", "Triathlete, runner and cyclist. Recent highlights include an age-group win at the Zhejiang Triathlon Race, a 1:19:50 Frankfurt half marathon, and the 117.97 km ADAC Cycling Tour Classic in Heilbronn with 1,670 m of climbing.", ["Triathlon", "Cycling", "Running"]],
     ],
@@ -163,7 +163,7 @@ const content = {
     profileTitle: "一套面向长期主义的个人操作系统。",
     profileIntro: "三个领域，同一种方法：认真观察，选择杠杆最高的一步，然后让成果持续复利。",
     pillars: [
-      ["经济学者", "曼海姆大学经济学硕士生，目前在苏黎世大学交换学习；关注金融、宏观经济学、计量经济学与应用决策。", ["金融", "宏观经济学", "计量经济学"]],
+      ["经济学者", "我在曼海姆大学攻读经济学硕士，本学期在苏黎世大学开展研究。我关注金融、宏观经济学、计量经济学与应用决策。", ["金融", "宏观经济学", "计量经济学"]],
       ["构建者", "曾在 Y Combinator 中国从事风险投资、创始人关系、投资研究与用户增长，并在群邑联合利华团队参与数据与分析工作。", ["风险投资", "用户增长", "数据分析"]],
       ["耐力运动者", "铁人三项、跑步和自行车运动者。近期成绩包括浙江铁人三项赛年龄组冠军、法兰克福半程马拉松 1:19:50，以及海尔布隆环德国自行车大众经典赛（117.97 公里，累计爬升 1,670 米）。", ["铁人三项", "骑行", "跑步"]],
     ],

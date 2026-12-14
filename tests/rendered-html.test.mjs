@@ -38,6 +38,8 @@ test("provides bilingual chapter links, motion-aware navigation and a local cont
   assert.match(html, /Contact me/);
   assert.match(html, /Heyyyy there, I’m Sydrick!/);
   assert.match(html, /on a research semester at the University of Zurich/);
+  assert.match(html, /MSc Economics at Universität Mannheim, currently on a research semester at the University of Zurich\./);
+  assert.doesNotMatch(html, /currently on exchange at the University of Zurich/);
   assert.match(html, /salience in autism/);
   assert.match(html, /cycling, running, swimming, or skiing/);
   assert.match(html, /and in data analytics at WPP GroupM for Unilever/);
@@ -326,7 +328,16 @@ test("keeps achievements visible and links to research and race records", async 
   const research = html.match(/<section[^>]*id="research"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(research);
   assert.equal((research.match(/<span>Abstract<\/span>/g) ?? []).length, 2);
-  assert.equal((research.match(/type="application\/pdf"/g) ?? []).length, 2);
+  assert.equal((research.match(/type="application\/pdf"/g) ?? []).length, 3);
+  const proposal = research.match(/<article[^>]*id="salience-of-scarcity"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(proposal);
+  assert.match(proposal, /Research proposal · Development economics/);
+  assert.match(proposal, /The Salience of Scarcity/);
+  assert.match(proposal, /Study design.*two experiments in rural Zambia/);
+  assert.match(proposal, /href="\/slides\/salience-of-scarcity\.pdf"[^>]*target="_blank"[^>]*aria-label="View slides[^"]*24 pages"/);
+  assert.doesNotMatch(proposal, /Open PDF|\/papers\//);
+  const slides = await readFile(new URL("../public/slides/salience-of-scarcity.pdf", import.meta.url));
+  assert.equal(createHash("sha256").update(slides).digest("hex"), "33636b2b1e562b4335ebafd8cc15d74f0a5b1ec429fcbe9fe5b76e28b14936d8");
   assert.match(research, /vector autoregression.*local projections.*Monte Carlo simulations/);
   assert.match(research, /fixed-effects logistic regression/);
   // Only publish the copies verified to omit student numbers, including in the text layer.
