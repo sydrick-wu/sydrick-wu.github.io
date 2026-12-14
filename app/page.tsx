@@ -8,7 +8,7 @@ import { ChapterNavigation, jumpToSection } from "./components/ChapterNavigation
 import { OrbitFinale } from "./components/OrbitFinale";
 import { Journeys } from "./components/Journeys";
 import { Research } from "./components/Research";
-import { AthleteDashboard } from "./components/AthleteDashboard";
+import { RunningBests } from "./components/RunningBests";
 
 type Language = "en" | "zh";
 
@@ -24,7 +24,7 @@ const content = {
     location: "Mannheim → Zurich ↔ Shanghai",
     headlineA: "About Sydrick",
     headlineB: "",
-    intro: "Heyyyy there, I’m Sydrick! I’m an Economics master’s student at Mannheim, currently on exchange at the University of Zurich. I’ve worked in venture capital and user growth at YC China (Y Combinator China), and in data analytics at WPP GroupM for Unilever. Away from my desk, I’m usually swimming, cycling or running.",
+    intro: "Heyyyy there, I’m Sydrick! I’m an Economics master’s student at Mannheim, currently on a research semester at the University of Zurich. My research on salience in autism asks what captures people’s attention and how they process that information. I’ve worked in venture capital and user growth at YC China (Y Combinator China), and in data analytics at WPP GroupM for Unilever. Away from my desk, I’m usually cycling, running, swimming, or skiing.",
     enter: "Explore the orbit",
     heroContact: "Contact me",
     stats: [
@@ -39,7 +39,7 @@ const content = {
     pillars: [
       ["Economist", "MSc Economics at Universität Mannheim, currently on exchange at the University of Zurich. My focus is finance, macroeconomics, econometrics and applied decision-making.", ["Finance", "Macroeconomics", "Econometrics"]],
       ["Builder", "Experience spanning venture capital, founder relations, investment research and user growth at Y Combinator China, complemented by data and analytics work with GroupM’s Unilever team.", ["Venture Capital", "User Growth", "Data"]],
-      ["Endurance athlete", "Triathlete, runner and cyclist. Recent highlights include an age-group win at the Zhejiang Triathlon Race, a 1:19:50 Frankfurt half marathon, and 48th of 1,660 at the ADAC Cycling Tour Classic in Heilbronn.", ["Triathlon", "Cycling", "Running"]],
+      ["Endurance athlete", "Triathlete, runner and cyclist. Recent highlights include an age-group win at the Zhejiang Triathlon Race, a 1:19:50 Frankfurt half marathon, and the 117.97 km ADAC Cycling Tour Classic in Heilbronn with 1,670 m of climbing.", ["Triathlon", "Cycling", "Running"]],
     ],
     pathLabel: "02 / Education",
     pathTitle: "Education.",
@@ -119,10 +119,10 @@ const content = {
     sportingRecognition: "Team & recognition",
     sportingHonours: ["Sponsored triathlete · Beijing Huanyu Cycling Team", "University of Nottingham Ningbo China half-marathon record holder"],
     races: [
-      ["30:24.1", "50th Zürcher Silvesterlauf", "8.5 km · Men’s age group (M20) 43 / 778 · Men 134 / 4,229 · 13 Dec 2026", "zurich"],
-      ["17:42.6", "Witiker Track Night", "5,000 m · Zurich · 3:33 / km · 4 Dec 2026", "witikon"],
-      ["48th", "ADAC Cycling Tour Classic", "48 / 1,660 overall · Heilbronn · 117.97 km · 3:10:37 · 23 Aug 2026", "heilbronn"],
-      ["1:19:50", "Frankfurter Mainova Half Marathon", "Frankfurt · Personal best · 22 Mar 2026"],
+      ["30:24.1", "50th Zürcher Silvesterlauf", "8.5 km · Average pace 3:35 / km", "zurich", "13 Dec 2026"],
+      ["17:42.6", "Witiker Track Night", "5,000 m · Average pace 3:33 / km", "witikon", "Zurich · 4 Dec 2026"],
+      ["3:10:37", "ADAC Cycling Tour Classic", "117.97 km · 1,670 m elevation gain", "heilbronn", "Heilbronn · 23 Aug 2026"],
+      ["1:19:50", "Frankfurter Mainova Half Marathon", "Half marathon · Personal best", undefined, "Frankfurt · 22 Mar 2026"],
       ["1st", "Qiandao Lake Triathlon", "18–29 age group · Olympic distance"],
       ["4th", "Taizhou Asia Triathlon Cup", "18–29 age group · Sprint distance"],
       ["5th", "STC Shanghai Dishui Lake Triathlon", "18+ age group · Sprint distance · 2025"],
@@ -150,7 +150,7 @@ const content = {
     location: "德国曼海姆 → 瑞士苏黎世 ↔ 中国上海",
     headlineA: "关于 Sydrick",
     headlineB: "",
-    intro: "嗨，你好呀！我是 Sydrick，在曼海姆大学读经济学硕士，目前在苏黎世大学交换。我曾在 YC China（Y Combinator 中国）从事风险投资和用户增长，也曾在 WPP GroupM（群邑）为联合利华做数据分析。学习和工作之外，你多半会在泳池、骑行路上或跑道上找到我。",
+    intro: "嗨，你好呀！我是 Sydrick，在曼海姆大学读经济学硕士，这学期在苏黎世大学做研究。我关注自闭症谱系人群的显著性加工，想了解哪些信息会吸引他们的注意，以及他们如何处理这些信息。我曾在 YC China（Y Combinator 中国）从事风险投资和用户增长，也曾在 WPP GroupM（群邑）为联合利华做数据分析。学习和工作之余，我通常在骑行、跑步、游泳或滑雪。",
     enter: "沿轨道向下探索",
     heroContact: "联系我",
     stats: [
@@ -165,7 +165,7 @@ const content = {
     pillars: [
       ["经济学者", "曼海姆大学经济学硕士生，目前在苏黎世大学交换学习；关注金融、宏观经济学、计量经济学与应用决策。", ["金融", "宏观经济学", "计量经济学"]],
       ["构建者", "曾在 Y Combinator 中国从事风险投资、创始人关系、投资研究与用户增长，并在群邑联合利华团队参与数据与分析工作。", ["风险投资", "用户增长", "数据分析"]],
-      ["耐力运动者", "铁人三项、跑步和自行车运动者。近期成绩包括浙江铁人三项赛年龄组冠军、法兰克福半程马拉松 1:19:50，以及海尔布隆 ADAC 自行车巡回赛经典赛 1,660 人中第 48 名。", ["铁人三项", "骑行", "跑步"]],
+      ["耐力运动者", "铁人三项、跑步和自行车运动者。近期成绩包括浙江铁人三项赛年龄组冠军、法兰克福半程马拉松 1:19:50，以及海尔布隆环德国自行车大众经典赛（117.97 公里，累计爬升 1,670 米）。", ["铁人三项", "骑行", "跑步"]],
     ],
     pathLabel: "02 / 教育",
     pathTitle: "教育经历。",
@@ -245,10 +245,10 @@ const content = {
     sportingRecognition: "车队与荣誉",
     sportingHonours: ["Beijing Huanyu Cycling Team 赞助铁三运动员", "宁波诺丁汉大学半程马拉松纪录保持者"],
     races: [
-      ["30:24.1", "第 50 届苏黎世跨年跑", "8.5 公里 · 男子 M20 组 43 / 778 · 男子 134 / 4,229 · 2026 年 12 月 13 日", "zurich"],
-      ["17:42.6", "Witiker 田径之夜", "5,000 米 · 苏黎世 · 每公里 3:33 · 2026 年 12 月 4 日", "witikon"],
-      ["第 48 名", "ADAC 自行车巡回赛经典赛", "总排名 48 / 1,660 · 海尔布隆 · 117.97 公里 · 3:10:37 · 2026 年 8 月 23 日", "heilbronn"],
-      ["1:19:50", "法兰克福 Mainova 半程马拉松", "个人最佳 · 2026 年 3 月 22 日"],
+      ["30:24.1", "第 50 届苏黎世跨年跑", "8.5 公里 · 平均配速 3:35 / 公里", "zurich", "2026 年 12 月 13 日"],
+      ["17:42.6", "Witiker 田径之夜", "5,000 米 · 平均配速 3:33 / 公里", "witikon", "苏黎世 · 2026 年 12 月 4 日"],
+      ["3:10:37", "环德国自行车大众经典赛", "117.97 公里 · 累计爬升 1,670 米", "heilbronn", "海尔布隆 · 2026 年 8 月 23 日"],
+      ["1:19:50", "法兰克福 Mainova 半程马拉松", "半程马拉松 · 个人最佳", undefined, "法兰克福 · 2026 年 3 月 22 日"],
       ["冠军", "千岛湖铁人三项公开赛", "18–29 岁年龄组 · 奥林匹克距离"],
       ["第 4 名", "台州亚洲铁人三项杯", "18–29 岁年龄组 · 短距离"],
       ["第 5 名", "上海滴水湖铁人三项赛", "18 岁以上年龄组 · 短距离 · 2025 年"],
@@ -358,7 +358,7 @@ export default function Home() {
     setTransitionTarget(next);
     transitionTimers.current.push(window.setTimeout(() => {
       const marker = window.innerWidth <= 720 ? 132 : 110;
-      const anchors = ".timeline-row, .study-line, .experience-row, .performance, .alpine-album, .mountain-gallery, main > section:not(#profile)";
+      const anchors = ".timeline-row, .study-line, .experience-row, #athlete, #race-log, .alpine-album, .mountain-gallery, main > section:not(#profile)";
       const element = Array.from(document.querySelectorAll(anchors)).reverse().find(item => {
         const bounds = item.getBoundingClientRect();
         return bounds.bottom > marker && bounds.top < marker + 120;
@@ -516,17 +516,21 @@ export default function Home() {
           <div className="section-heading pace-heading">
             <p className="eyebrow">{t.paceLabel}</p><h2>{t.paceTitle}</h2><p>{t.paceIntro}</p>
           </div>
-          <AthleteDashboard language={language} />
+          <RunningBests language={language} />
           <RaceEditorial language={language} />
           <RunEditorial language={language} />
           <div className="sporting-recognition">
             <h3>{t.sportingRecognition}</h3>
             <ul>{t.sportingHonours.map((honour) => <li key={honour}>{honour}</li>)}</ul>
           </div>
-          <div className="race-board">
+          <div className="race-board" id="race-log">
             <div className="race-board-title"><span>{t.raceLog}</span><span>{t.raceYear}</span></div>
-            {t.races.map(([result, event, detail, record]) => (
-              <article className="race-row" key={`${event}-${detail}`}><strong>{result}</strong><h3>{record ? <a href={`/records/${record}.webp`} target="_blank" rel="noreferrer">{event} ↗</a> : event}</h3><p>{detail}</p>{!record && <span aria-hidden="true">↗</span>}</article>
+            {t.races.map(([result, event, detail, record, date]) => (
+              <article className="race-row" key={`${event}-${detail}`}>
+                <strong>{result}</strong>
+                <h3>{record ? <a href={`/records/${record}.webp`} target="_blank" rel="noreferrer">{event} ↗</a> : event}</h3>
+                <p>{detail}{date && <span className="race-date">{date}</span>}</p>
+              </article>
             ))}
           </div>
           <Journeys language={language} />

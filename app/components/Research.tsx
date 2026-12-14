@@ -1,25 +1,38 @@
-import { studies, studyPath } from "../research/catalog";
+import { studies, paperPath } from "../research/catalog";
 
 export function Research({ language }: { language: "en" | "zh" }) {
   const en = language === "en";
   return (
     <section className="study-index section-pad" id="research" tabIndex={-1} aria-labelledby="research-title">
       <header>
-        <p className="folio-label">{en ? "02 B   /   Research" : "02 B   /   研究"}</p>
+        <p className="folio-label">{en ? "02 B / Research" : "02 B / 研究"}</p>
         <h2 id="research-title">{en ? "Selected research." : "研究选集。"}</h2>
       </header>
       {studies.map(study => {
         const copy = study[language];
         return (
-          <a key={study.id} className="study-line" href={studyPath(study.id, language)}>
-            <div className="study-meta"><span>{study.year}</span>{copy.school}</div>
+          <article key={study.id} className="study-line" id={study.id}>
+            <div className="study-meta">
+              <span>{study.year}</span>
+              {copy.school}
+            </div>
             <div>
               <p className="folio-label">{copy.type}</p>
               <h3>{copy.title}</h3>
-              <p className="study-abstract">{copy.finding}</p>
+              <p className="study-abstract">
+                <span>{en ? "Abstract" : "摘要"}</span>
+                {copy.abstract}
+              </p>
             </div>
-            <span className="study-open">{en ? "Read study" : "阅读研究"} <span aria-hidden="true">↗</span></span>
-          </a>
+            <a className="study-open" href={paperPath(study.id)} type="application/pdf" target="_blank" rel="noopener noreferrer"
+              aria-label={en ? `Open PDF in a new tab — ${copy.title}, ${study.pages} pages` : `新标签页打开《${copy.title}》原文 PDF，共 ${study.pages} 页`}>
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8m-8 4h5"/>
+              </svg>
+              {en ? "Open PDF" : "原文 PDF"}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
         );
       })}
       <article className="study-line planned">
@@ -27,7 +40,7 @@ export function Research({ language }: { language: "en" | "zh" }) {
         <div>
           <p className="folio-label">{en ? "Planned master’s research · Neuroeconomics" : "硕士研究计划 · 神经经济学"}</p>
           <h3>{en ? "Autism and salience processing" : "自闭症与显著性加工"}</h3>
-          <p className="study-abstract">{en ? "In spring 2027, I plan to study how people on the autism spectrum process information that stands out in their surroundings." : "2027 年春季，我计划在苏黎世大学研究自闭症谱系人群如何处理周围环境中引人注意的信息。"}</p>
+          <p className="study-abstract">{en ? "I plan to study how people on the autism spectrum process information that stands out in their surroundings." : "我计划在苏黎世大学研究自闭症谱系人群如何处理周围环境中引人注意的信息。"}</p>
         </div>
       </article>
     </section>

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
@@ -36,6 +37,9 @@ test("provides bilingual chapter links, motion-aware navigation and a local cont
   }
   assert.match(html, /Contact me/);
   assert.match(html, /Heyyyy there, I’m Sydrick!/);
+  assert.match(html, /on a research semester at the University of Zurich/);
+  assert.match(html, /salience in autism/);
+  assert.match(html, /cycling, running, swimming, or skiing/);
   assert.match(html, /and in data analytics at WPP GroupM for Unilever/);
   assert.doesNotMatch(html, /and in data analytics for Unilever/);
   assert.match(html, /venture capital and user growth at YC China \(Y Combinator China\)/);
@@ -169,13 +173,16 @@ test("keeps the experience responsive and accessible", async () => {
   assert.doesNotMatch(page, /Commercial data analysis and insights at the intersection/);
   assert.match(page, /Recent highlights include an age-group win at the Zhejiang Triathlon Race/);
   assert.match(page, /1:19:50 Frankfurt half marathon/);
-  assert.match(page, /48th of 1,660 at the ADAC Cycling Tour Classic in Heilbronn/);
+  assert.match(page, /ADAC Cycling Tour Classic in Heilbronn with 1,670 m of climbing/);
   assert.match(page, /2025–2026 selection/);
   assert.match(page, /ADAC Cycling Tour Classic/);
   assert.match(page, /Frankfurter Mainova Half Marathon/);
-  assert.match(page, /48 \/ 1,660 overall · Heilbronn · 117\.97 km · 3:10:37 · 23 Aug 2026/);
+  assert.match(page, /117\.97 km · 1,670 m elevation gain.*Heilbronn · 23 Aug 2026/);
   assert.match(page, /法兰克福半程马拉松 1:19:50/);
-  assert.match(page, /海尔布隆 ADAC 自行车巡回赛经典赛 1,660 人中第 48 名/);
+  assert.match(page, /117\.97 公里 · 累计爬升 1,670 米.*海尔布隆 · 2026 年 8 月 23 日/);
+  assert.match(page, /平均配速 3:33 \/ 公里/);
+  assert.match(page, /平均配速 3:35 \/ 公里/);
+  assert.doesNotMatch(page, /48th of 1,660|1,660 overall|1,660 人中第 48 名/);
   assert.doesNotMatch(page, /My 2025 results include/);
   assert.match(page, /Provisional average: 1\.8/);
   assert.doesNotMatch(page, /Prospective coursework — subject to final enrolment|拟选课程（以最终选课结果为准）/);
@@ -316,12 +323,43 @@ test("keeps achievements visible and links to research and race records", async 
   assert.match(disclosures[0][1], /Public Debt Management/);
   assert.match(disclosures[3][1], /Dissertation/);
   for (const [, content] of disclosures) assert.doesNotMatch(content, /Advantage Award|Research Assistant|Final average/);
-  for (const slug of ["geopolitical-risk", "adolescent-wellbeing"]) assert.ok(html.includes('href="/research/' + slug + '/"'));
+  const research = html.match(/<section[^>]*id="research"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(research);
+  assert.equal((research.match(/<span>Abstract<\/span>/g) ?? []).length, 2);
+  assert.equal((research.match(/type="application\/pdf"/g) ?? []).length, 2);
+  assert.match(research, /vector autoregression.*local projections.*Monte Carlo simulations/);
+  assert.match(research, /fixed-effects logistic regression/);
+  // Only publish the copies verified to omit student numbers, including in the text layer.
+  const approvedPapers = {
+    "geopolitical-risk": "af8c32d8b2d74a4f286bdc7020a2cb28cbccce75b96bd61a1f4f2b78be0dfb5f",
+    "adolescent-wellbeing": "ef14346567427baf23f992d83c5c771f7dd91b200b34da8289495695611b7f39",
+  };
+  for (const [slug, digest] of Object.entries(approvedPapers)) {
+    assert.ok(research.includes('href="/papers/' + slug + '.pdf"'));
+    const paper = await readFile(new URL('../public/papers/' + slug + '.pdf', import.meta.url));
+    assert.equal(paper.subarray(0, 5).toString(), "%PDF-");
+    assert.equal(createHash("sha256").update(paper).digest("hex"), digest, "Verify the public copy is redacted before updating its digest");
+  }
   for (const id of ["witikon", "zurich", "heilbronn"]) {
     assert.ok(html.includes('/records/' + id + '.webp'));
     await access(new URL('../public/records/' + id + '.webp', import.meta.url));
   }
-  assert.match(html, /Spring 2027/);
-  assert.match(html, /17:42.6/);
-  assert.match(html, /30:24.1/);
+  assert.match(research, /Spring 2027/);
+  assert.match(research, /Autism and salience processing/);
+});
+
+test("separates four running bests from race times, pace and climbing", async () => {
+  const html = await (await render()).text();
+  const chart = html.match(/<section[^>]*id="athlete"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(chart);
+  const results = [...chart.matchAll(/<dt>([^<]+)<\/dt><dd[^>]*><span>([^<]+)/g)];
+  assert.deepEqual(results.map(([, distance, time]) => [distance, time]), [
+    ["2 miles", "10:44"], ["5 km", "17:40"], ["8.5 km", "30:24.1"], ["Half marathon", "1:19:50"],
+  ]);
+  assert.doesNotMatch(html, /split-plot|race-picker|rank-scale|race-report/);
+  const races = [...html.matchAll(/<article class="race-row">([\s\S]*?)<\/article>/g)].map(([, row]) => row);
+  assert.match(races[0], /30:24\.1.*8\.5 km · Average pace 3:35 \/ km/);
+  assert.match(races[1], /17:42\.6.*5,000 m · Average pace 3:33 \/ km/);
+  assert.match(races[2], /3:10:37.*117\.97 km · 1,670 m elevation gain/);
+  assert.doesNotMatch(races.slice(0, 3).join(""), /overall|rank|split/i);
 });

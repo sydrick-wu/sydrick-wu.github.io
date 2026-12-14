@@ -9,10 +9,10 @@ The academic profile is hosted separately at https://sydrick-wu.github.io/portfo
 
 ## Portfolio content
 
-- The homepage links to `#research`, `#athlete` and `#mountains`. The static study pages use `app/research/catalog.ts` and `app/research/[slug]/page.tsx` with a `-zh` suffix for Chinese.
+- `#research` shows bilingual abstracts from `app/research/catalog.ts`. The copies in `public/papers` omit student numbers. Keep the unredacted originals outside the repository. Legacy study links in both languages redirect to the corresponding file.
 - Education disclosures in `app/page.tsx` contain only course lists and individual marks. Keep awards and other activities outside them.
-- Race reports live in `app/components/AthleteDashboard.tsx`. Keep the race log and certificates in `public/records` consistent with the reports. Distinguish official results from device times.
-- Use metadata-free 640 and 1440 pixel WebP photographs. Keep source papers, student numbers and private activity tracks out of the public tree.
+- Update confirmed running bests in `app/components/RunningBests.tsx` independently of the `#race-log` results in `app/page.tsx`. The chart at `#athlete` rounds average pace to the nearest second per kilometre. Keep official times distinct from device measurements.
+- Use metadata-free 640 and 1440 pixel WebP photographs. Keep private activity tracks out of the public tree.
 
 ## Starter overview
 
